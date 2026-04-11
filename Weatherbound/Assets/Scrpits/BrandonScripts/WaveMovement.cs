@@ -3,8 +3,10 @@ using UnityEngine;
 public class WaveMovement : MonoBehaviour
 {
     public int waveSpeed = 3;
+    public float lifeTime = 1f; //to avoid cases where the wave never reaches a wall
 
     private int direction = 0;
+    private float time = 0;
 
     void Update()
     {
@@ -14,7 +16,7 @@ public class WaveMovement : MonoBehaviour
     public void SetDirection(int direction)
     {
         this.direction = direction;
-        switch (direction) 
+        switch (direction)
         {
             case 1:
                 transform.rotation = Quaternion.Euler(0, 0, 90);
@@ -25,6 +27,19 @@ public class WaveMovement : MonoBehaviour
             case 3:
                 transform.rotation = Quaternion.Euler(0, 0, 270);
                 break;
+        }
+        time += Time.deltaTime;
+        if (time >= lifeTime) 
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    private void OnCollisionEnter2D(UnityEngine.Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Wall"))
+        {
+            Destroy(gameObject);
         }
     }
 }
