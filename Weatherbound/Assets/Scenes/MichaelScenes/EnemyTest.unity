@@ -423,10 +423,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 4498668701826611607, guid: a8f371dbdb258d9409111753862bc10a, type: 3}
-      propertyPath: m_Constraints
-      value: 4
-      objectReference: {fileID: 0}
     - target: {fileID: 4963839244826224279, guid: a8f371dbdb258d9409111753862bc10a, type: 3}
       propertyPath: m_Name
       value: ProtagWizard

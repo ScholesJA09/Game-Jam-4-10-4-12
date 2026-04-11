@@ -1,9 +1,18 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
 public class EnemyHealth : MonoBehaviour
 {
+    [System.Serializable]
+    public class SimpleDrop
+    {
+        public GameObject prefab;
+        [Tooltip("Higher = more likely to be chosen")]
+        public float weight = 1f;
+    }
+
     [Header("Health")]
     [SerializeField] private int maxHealth = 3;
     [SerializeField] private int currentHealth;
@@ -25,9 +34,11 @@ public class EnemyHealth : MonoBehaviour
     [SerializeField] private bool stopMovementOnDeath = true;
     [SerializeField] private bool destroyOnDeath = true;
 
-    [Header("Drops / Rewards")]
+    [Header("Drops")]
     [SerializeField] private bool dropThings = false;
-    [SerializeField] private GameObject dropPrefab;
+    [SerializeField] private List<SimpleDrop> possibleDrops = new List<SimpleDrop>();
+
+    [Header("XP")]
     [SerializeField] private bool giveXPOnDeath = false;
     [SerializeField] private int xpValue = 1;
 
@@ -70,8 +81,8 @@ public class EnemyHealth : MonoBehaviour
         }
         else if (useInvulnerability)
         {
-            Invoke(nameof(ResetImmunity), invulnerabilityTime);
             isImmune = true;
+            Invoke(nameof(ResetImmunity), invulnerabilityTime);
         }
     }
 
@@ -122,6 +133,18 @@ public class EnemyHealth : MonoBehaviour
             {
                 chase.enabled = false;
             }
+
+            ContactAttack contactAttack = GetComponent<ContactAttack>();
+            if (contactAttack != null)
+            {
+                contactAttack.disable = true;
+            }
+
+            EnemyShooter shooter = GetComponent<EnemyShooter>();
+            if (shooter != null)
+            {
+                shooter.enabled = false;
+            }
         }
 
         if (disableCollidersOnDeath)
@@ -133,20 +156,61 @@ public class EnemyHealth : MonoBehaviour
             }
         }
 
-        if (dropThings && dropPrefab != null)
+        if (dropThings)
         {
-            Instantiate(dropPrefab, transform.position, Quaternion.identity);
+            DropRewards();
         }
 
         if (giveXPOnDeath)
         {
             Debug.Log($"{name} died and should give {xpValue} XP.");
-            // Later you can replace this with your real XP manager/player level system.
         }
 
         if (destroyOnDeath)
         {
             Invoke(nameof(WhenDead), timeToDie);
+        }
+    }
+
+    private void DropRewards()
+    {
+        if (possibleDrops == null || possibleDrops.Count == 0)
+        {
+            Debug.LogWarning($"{name}: No drops assigned.");
+            return;
+        }
+
+        float totalWeight = 0f;
+
+        foreach (var drop in possibleDrops)
+        {
+            if (drop != null && drop.prefab != null)
+            {
+                totalWeight += drop.weight;
+            }
+        }
+
+        if (totalWeight <= 0f)
+        {
+            Debug.LogWarning($"{name}: All drop weights are zero.");
+            return;
+        }
+
+        float randomValue = Random.Range(0f, totalWeight);
+        float currentWeight = 0f;
+
+        foreach (var drop in possibleDrops)
+        {
+            if (drop == null || drop.prefab == null)
+                continue;
+
+            currentWeight += drop.weight;
+
+            if (randomValue <= currentWeight)
+            {
+                Instantiate(drop.prefab, transform.position, Quaternion.identity);
+                return;
+            }
         }
     }
 

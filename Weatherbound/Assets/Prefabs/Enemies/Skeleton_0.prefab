@@ -211,8 +211,14 @@ MonoBehaviour:
   disableCollidersOnDeath: 1
   stopMovementOnDeath: 1
   destroyOnDeath: 1
-  dropThings: 0
-  dropPrefab: {fileID: 0}
+  dropThings: 1
+  possibleDrops:
+  - prefab: {fileID: 5964170734842056200, guid: bca95848669c545459aafb0a6d5902ef, type: 3}
+    weight: 1
+  - prefab: {fileID: 6714187263191055891, guid: b4a8566c2cd5d894ba24de8aa882d578, type: 3}
+    weight: 1
+  - prefab: {fileID: 788391724002969792, guid: 3cdc7b3736716ef4ebde0f68436de77c, type: 3}
+    weight: 1
   giveXPOnDeath: 0
   xpValue: 1
   onDamageTaken:
