@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3589170898490516826}
   - component: {fileID: 1019868635072765639}
   - component: {fileID: 9035885201062301792}
+  - component: {fileID: 3870883735564416762}
   - component: {fileID: 8415119751285158306}
   - component: {fileID: 3009038651700053615}
   - component: {fileID: 4498668701826611607}
@@ -108,11 +109,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2544f606611ecab40a30a392729920e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Playermovement
+  maxMp: 100
   playerSpeed: 6
   cooldownTime: 0.9
+  manaRegenRate: 0.4
   fireball: {fileID: 3157563250322167230, guid: 650aaa641865dec42ba246e9dae56f0f, type: 3}
+  fireManaCost: 5
   wave: {fileID: 5828508779177790519, guid: 8eeecf6d436dae14ba807898569b4129, type: 3}
+  waveManaCost: 8
   tornado: {fileID: 8743204762729151671, guid: 4411d34f163f56a45a08e0bc4af43b75, type: 3}
+  tornadoManaCost: 11
 --- !u!114 &9035885201062301792
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -126,6 +132,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHp: 100
+--- !u!114 &3870883735564416762
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4963839244826224279}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af3c1bae87b224f42ba745be6484df36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PickUpItems
 --- !u!114 &8415119751285158306
 MonoBehaviour:
   m_ObjectHideFlags: 0

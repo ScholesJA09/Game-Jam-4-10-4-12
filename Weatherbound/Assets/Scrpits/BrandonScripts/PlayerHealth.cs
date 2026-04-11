@@ -26,6 +26,12 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+    public void LevelUp() 
+    {
+        maxHp += 10;
+        ChangeHP(maxHp);
+    }
+
     private void PreventOverheal() 
     {
         if (StatManager.curHp > maxHp)

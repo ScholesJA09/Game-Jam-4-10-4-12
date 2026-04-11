@@ -164,6 +164,12 @@ public class Playermovement : MonoBehaviour
         PreventOvermana();
     }
 
+    public void LevelUp() 
+    {
+        maxMp += 10;
+        ChangeMana(maxMp);
+    }
+
     private void PreventOvermana() 
     {
         if (StatManager.curMana > maxMp)
