@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1726501016957968094}
   - component: {fileID: 7956732419236462101}
   - component: {fileID: 3764021670196347443}
+  - component: {fileID: 3481988811931025806}
   m_Layer: 0
   m_Name: Goblin_Club_0
   m_TagString: Enemy
@@ -185,3 +186,44 @@ MonoBehaviour:
   axisSwitchThreshold: 0.5
   useIdleDirectionChanges: 1
   idleDirectionChangeInterval: 1.5
+  isFrozen: 0
+--- !u!114 &3481988811931025806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4631416704630791337}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1d5cd3c01134ac41aa0c0767cc87553, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  maxHealth: 40
+  currentHealth: 0
+  immortal: 0
+  dead: 0
+  useInvulnerability: 1
+  invulnerabilityTime: 0.2
+  healthBar: 0
+  healthBarFill: {fileID: 0}
+  timeToDie: 0
+  disableCollidersOnDeath: 1
+  stopMovementOnDeath: 1
+  destroyOnDeath: 1
+  dropThings: 1
+  possibleDrops:
+  - prefab: {fileID: 5964170734842056200, guid: bca95848669c545459aafb0a6d5902ef, type: 3}
+    weight: 1
+  - prefab: {fileID: 6714187263191055891, guid: b4a8566c2cd5d894ba24de8aa882d578, type: 3}
+    weight: 1
+  - prefab: {fileID: 788391724002969792, guid: 3cdc7b3736716ef4ebde0f68436de77c, type: 3}
+    weight: 1
+  giveXPOnDeath: 0
+  xpValue: 1
+  onDamageTaken:
+    m_PersistentCalls:
+      m_Calls: []
+  onDeath:
+    m_PersistentCalls:
+      m_Calls: []

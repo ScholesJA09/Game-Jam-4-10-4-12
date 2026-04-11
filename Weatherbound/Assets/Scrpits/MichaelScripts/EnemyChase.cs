@@ -18,11 +18,18 @@ public class EnemyChase : MonoBehaviour
     [SerializeField] private bool useIdleDirectionChanges = true;
     [SerializeField] private float idleDirectionChangeInterval = 1.5f;
 
+    [Header("Freeze")]
+    [SerializeField] private bool isFrozen = false;
+    private float frozenTimer = 0f;
+
     private Rigidbody2D rb;
 
     // 0 = up, 1 = left, 2 = down, 3 = right
     private int currentFacing = 2;
     private float idleTimer = 0f;
+
+    public int CurrentFacing => currentFacing;
+    public bool IsFrozen => isFrozen;
 
     private void Awake()
     {
@@ -48,10 +55,19 @@ public class EnemyChase : MonoBehaviour
 
     private void FixedUpdate()
     {
+        UpdateFreezeTimer();
+
         if (player == null)
         {
             rb.linearVelocity = Vector2.zero;
             HandleIdleFacing();
+            return;
+        }
+
+        if (isFrozen)
+        {
+            rb.linearVelocity = Vector2.zero;
+            ApplyFacingRotation();
             return;
         }
 
@@ -80,6 +96,36 @@ public class EnemyChase : MonoBehaviour
         rb.linearVelocity = moveDirection * moveSpeed;
     }
 
+    private void UpdateFreezeTimer()
+    {
+        if (!isFrozen)
+            return;
+
+        frozenTimer -= Time.fixedDeltaTime;
+
+        if (frozenTimer <= 0f)
+        {
+            isFrozen = false;
+            frozenTimer = 0f;
+        }
+    }
+
+    public void Freeze(float duration)
+    {
+        if (duration <= 0f)
+            return;
+
+        isFrozen = true;
+        frozenTimer = duration;
+        rb.linearVelocity = Vector2.zero;
+    }
+
+    public void Unfreeze()
+    {
+        isFrozen = false;
+        frozenTimer = 0f;
+    }
+
     private void HandleIdleFacing()
     {
         ApplyFacingRotation();
@@ -101,7 +147,6 @@ public class EnemyChase : MonoBehaviour
     {
         int newFacing = Random.Range(0, 4);
 
-        // Prevent picking the same direction again if possible.
         if (newFacing == currentFacing)
         {
             newFacing = (newFacing + Random.Range(1, 4)) % 4;

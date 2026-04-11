@@ -13,6 +13,9 @@ GameObject:
   - component: {fileID: 98126939772849073}
   - component: {fileID: 8945070416559051019}
   - component: {fileID: 8686841919774819088}
+  - component: {fileID: 4089597816409345272}
+  - component: {fileID: 6167244784170067137}
+  - component: {fileID: 7173694963230210049}
   m_Layer: 0
   m_Name: Goblin_Crossbow_0
   m_TagString: Enemy
@@ -32,7 +35,8 @@ Transform:
   m_LocalPosition: {x: 5, y: 1, z: 0}
   m_LocalScale: {x: 5, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 6573413332547903481}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &6707470730437755240
@@ -108,7 +112,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -133,12 +137,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyChase
   player: {fileID: 0}
-  moveSpeed: 2.5
+  moveSpeed: 3.5
   chaseRange: 6
-  stopDistance: 0.75
+  stopDistance: 4
   axisSwitchThreshold: 0.5
   useIdleDirectionChanges: 1
   idleDirectionChangeInterval: 1.5
+  isFrozen: 0
 --- !u!61 &8686841919774819088
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -185,3 +190,112 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.2282472, y: 0.2382473}
   m_EdgeRadius: 0
+--- !u!114 &4089597816409345272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4192698615858795713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1d5cd3c01134ac41aa0c0767cc87553, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  maxHealth: 30
+  currentHealth: 0
+  immortal: 0
+  dead: 0
+  useInvulnerability: 1
+  invulnerabilityTime: 0.2
+  healthBar: 0
+  healthBarFill: {fileID: 0}
+  timeToDie: 0
+  disableCollidersOnDeath: 1
+  stopMovementOnDeath: 1
+  destroyOnDeath: 1
+  dropThings: 1
+  possibleDrops:
+  - prefab: {fileID: 5964170734842056200, guid: bca95848669c545459aafb0a6d5902ef, type: 3}
+    weight: 1
+  - prefab: {fileID: 6714187263191055891, guid: b4a8566c2cd5d894ba24de8aa882d578, type: 3}
+    weight: 1
+  - prefab: {fileID: 788391724002969792, guid: 3cdc7b3736716ef4ebde0f68436de77c, type: 3}
+    weight: 1
+  giveXPOnDeath: 0
+  xpValue: 1
+  onDamageTaken:
+    m_PersistentCalls:
+      m_Calls: []
+  onDeath:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &6167244784170067137
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4192698615858795713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d539b0ef542161643ac9faa5de3244db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ContactAttack
+  damage: 5
+  onlyDamagePlayer: 1
+  useDamageCooldown: 1
+  damageCooldown: 1
+  disable: 0
+--- !u!114 &7173694963230210049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4192698615858795713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5ad79a1051f03b43a219ba7abd65b24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyShooter
+  enemyChase: {fileID: 0}
+  projectilePrefab: {fileID: 8315354137982107774, guid: 209f6de881f809544a53f02b366ee8ef, type: 3}
+  firePoint: {fileID: 6573413332547903481}
+  player: {fileID: 0}
+  shootRange: 6
+  shootCooldown: 1.5
+  projectileSpeed: 12
+  damage: 10
+  projectileLifetime: 4
+--- !u!1 &7319689484006482020
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6573413332547903481}
+  m_Layer: 0
+  m_Name: FirePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6573413332547903481
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7319689484006482020}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.05500002, y: 0.165, z: 0}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2772607737460302269}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

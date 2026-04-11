@@ -11,6 +11,11 @@ public class WaveMovement : MonoBehaviour
     void Update()
     {
         transform.Translate(Vector3.up * waveSpeed * Time.deltaTime);
+        time += Time.deltaTime;
+        if (time >= lifeTime)
+        {
+            Destroy(gameObject);
+        }
     }
 
     public void SetDirection(int direction)
@@ -27,11 +32,6 @@ public class WaveMovement : MonoBehaviour
             case 3:
                 transform.rotation = Quaternion.Euler(0, 0, 270);
                 break;
-        }
-        time += Time.deltaTime;
-        if (time >= lifeTime) 
-        {
-            Destroy(gameObject);
         }
     }
 

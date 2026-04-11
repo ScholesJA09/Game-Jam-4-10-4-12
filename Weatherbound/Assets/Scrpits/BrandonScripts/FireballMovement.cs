@@ -3,8 +3,11 @@ using UnityEngine;
 public class FireballMovement : MonoBehaviour
 {
     public int fireSpeed = 3;
+    public int baseDamage = 7;
 
     private int direction = 0;
+
+    private EnemyHealth enemyHealth;
 
     void Update()
     {
@@ -28,6 +31,7 @@ public class FireballMovement : MonoBehaviour
     public void SetDirection(int direction) 
     {
         this.direction = direction;
+        baseDamage += (StatManager.level - 1);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -36,9 +40,14 @@ public class FireballMovement : MonoBehaviour
         {
             Destroy(gameObject);
         }
-        else if (collision.gameObject.CompareTag("Enemy")) //not needed if taking damage is done in a script on the enemy 
+        else if (collision.gameObject.CompareTag("Enemy"))
         {
-            //make the enemy take damage
+            enemyHealth = collision.gameObject.GetComponent<EnemyHealth>(); 
+            if (enemyHealth != null) 
+            {
+                enemyHealth.TakeDamage(baseDamage);
+            }
+
             Destroy(gameObject);
         }
     }

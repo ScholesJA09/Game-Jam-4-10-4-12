@@ -105,6 +105,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FireballMovement
   fireSpeed: 20
+  baseDamage: 7
 --- !u!61 &4700556236949470997
 BoxCollider2D:
   m_ObjectHideFlags: 0
