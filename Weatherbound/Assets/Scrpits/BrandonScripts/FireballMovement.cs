@@ -3,7 +3,7 @@ using UnityEngine;
 public class FireballMovement : MonoBehaviour
 {
     public int fireSpeed = 3;
-    public int baseDamage = 10;
+    public int baseDamage = 7;
 
     private int direction = 0;
 
@@ -31,6 +31,7 @@ public class FireballMovement : MonoBehaviour
     public void SetDirection(int direction) 
     {
         this.direction = direction;
+        baseDamage += (StatManager.level - 1);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

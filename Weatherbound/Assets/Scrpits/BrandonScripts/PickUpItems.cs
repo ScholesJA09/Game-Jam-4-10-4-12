@@ -5,12 +5,14 @@ public class PickUpItems : MonoBehaviour
 {
     private PlayerHealth playerHealth;
     private Playermovement playerMovement;
+    private UiManager uiManager;
     private PickUpData pickUpData;
 
     private void Start()
     {
         playerHealth = GetComponent<PlayerHealth>();
         playerMovement = GetComponent<Playermovement>();
+        StartCoroutine(GetUILevel());
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -29,6 +31,7 @@ public class PickUpItems : MonoBehaviour
                         {
                             LevelUp();
                         }
+                        SetLevelUi();
                         break;
                     case 1:
                         playerHealth.ChangeHP(val);
@@ -56,5 +59,23 @@ public class PickUpItems : MonoBehaviour
         {
             LevelUp();
         }
+    }
+
+    private void SetLevelUi() 
+    {
+        uiManager.xpBar.fillAmount = (float)StatManager.exp / (float)StatManager.expToNext;
+        uiManager.levelNum.text = StatManager.level.ToString();
+    }
+
+    IEnumerator GetUILevel()
+    {
+        while (uiManager == null)
+        {
+            uiManager = GameObject.FindWithTag("UIcanvas").GetComponent<UiManager>();
+            yield return null;
+        }
+
+        SetLevelUi();
+        yield return null;
     }
 }

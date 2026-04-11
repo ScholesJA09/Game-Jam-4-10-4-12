@@ -4,6 +4,9 @@ public class LightningMovement : MonoBehaviour
 {
     public int direction = 0;
     public int speed = 15;
+    public int baseDamage = 3;
+
+    private EnemyHealth enemyHealth;
 
     void Start()
     {
@@ -19,6 +22,8 @@ public class LightningMovement : MonoBehaviour
                 transform.rotation = Quaternion.Euler(0, 0, 270);
                 break;
         }
+
+        baseDamage += (StatManager.level + (StatManager.level / 4));
     }
 
     void Update()
@@ -34,7 +39,12 @@ public class LightningMovement : MonoBehaviour
         }
         else if (collision.gameObject.CompareTag("Enemy"))
         {
-            //make the enemy take damage
+            enemyHealth = collision.gameObject.GetComponent<EnemyHealth>();
+            if (enemyHealth != null)
+            {
+                enemyHealth.TakeDamage(baseDamage);
+            }
+
             Destroy(gameObject);
         }
     }

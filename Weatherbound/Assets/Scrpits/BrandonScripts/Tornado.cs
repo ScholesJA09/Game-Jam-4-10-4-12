@@ -4,8 +4,16 @@ public class Tornado : MonoBehaviour
 {
     public float lifeTime; //how long it lasts
     //lifeTime should be <= the movement script's cooldownTime
+    public int baseDamage = 14;
 
     private float time;
+
+    private EnemyHealth enemyHealth;
+
+    private void Start()
+    {
+        baseDamage += (StatManager.level + (StatManager.level / 2));
+    }
 
     void Update()
     {
@@ -13,6 +21,18 @@ public class Tornado : MonoBehaviour
         if (time >= lifeTime) 
         {
             Destroy(gameObject);
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Enemy")) 
+        {
+            enemyHealth = collision.gameObject.GetComponent<EnemyHealth>();
+            if (enemyHealth != null)
+            {
+                enemyHealth.TakeDamage(baseDamage);
+            }
         }
     }
 }
