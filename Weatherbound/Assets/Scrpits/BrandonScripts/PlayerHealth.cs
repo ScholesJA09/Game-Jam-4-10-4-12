@@ -10,7 +10,6 @@ public class PlayerHealth : MonoBehaviour
     void Start()
     {
         StartCoroutine(GetUIHealth());
-        PreventOverheal();
     }
 
     public void ChangeHP(int changeAmount) 
@@ -34,10 +33,11 @@ public class PlayerHealth : MonoBehaviour
             StatManager.curHp = maxHp;
         }
 
-        if (uiManager != null) 
+        uiManager.healthBar.fillAmount = (float)StatManager.curHp / (float)maxHp;
+        /*if (uiManager != null) 
         {
             uiManager.healthBar.fillAmount = (float)StatManager.curHp / (float)maxHp;
-        }
+        }*/
     }
 
     IEnumerator GetUIHealth() 
@@ -47,7 +47,8 @@ public class PlayerHealth : MonoBehaviour
             uiManager = GameObject.FindWithTag("UIcanvas").GetComponent<UiManager>();
             yield return null;
         }
-        
+
+        PreventOverheal();
         yield return null;
     }
 }
