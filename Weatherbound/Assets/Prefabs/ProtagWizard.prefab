@@ -108,6 +108,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Playermovement
   playerSpeed: 6
+  fireball: {fileID: 3157563250322167230, guid: 650aaa641865dec42ba246e9dae56f0f, type: 3}
 --- !u!114 &8415119751285158306
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -150,7 +151,19 @@ MonoBehaviour:
     m_ActionId: 11aa6b0a-99e6-4f3f-b299-bd408bc4634e
     m_ActionName: 'Player/Movement[/Keyboard/upArrow,/Keyboard/downArrow,/Keyboard/leftArrow,/Keyboard/rightArrow]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1019868635072765639}
+        m_TargetAssemblyTypeName: Playermovement, Assembly-CSharp
+        m_MethodName: CastFire
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 017f0665-a9d0-4471-85c0-8073c9f211e4
     m_ActionName: 'Player/CastFire[/Keyboard/1]'
   - m_PersistentCalls:
