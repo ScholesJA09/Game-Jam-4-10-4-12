@@ -34,7 +34,7 @@ public class HealthBarUI : HealthUI // base below
         if (!healthBarFill)
         {
             Debug.LogError("healthBarFill not found! Disabling health bar...");
-            FindObjectOfType<PlayerHealth>().healthUI = null;
+            //FindObjectOfType<PlayerHealth>().healthUI = null;
             gameObject.SetActive(false);
         }
         else
