@@ -20,6 +20,8 @@ public class EnemyChase : MonoBehaviour
 
     private Rigidbody2D rb;
 
+    public int CurrentFacing => currentFacing;
+
     // 0 = up, 1 = left, 2 = down, 3 = right
     private int currentFacing = 2;
     private float idleTimer = 0f;
