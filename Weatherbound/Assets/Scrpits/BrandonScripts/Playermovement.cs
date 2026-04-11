@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,12 +11,18 @@ public class Playermovement : MonoBehaviour
 
     private Vector3 playerVelocity;
     [SerializeField] private float playerSpeed = 2.0f;
+    public float cooldownTime = .75f;
     Rigidbody2D rb;
-    //public bool isFacingLeft = true;
 
     public GameObject fireball;
+    public GameObject wave;
+    //public GameObject lightning;
+    public GameObject tornado;
 
     private FireballMovement fireballMovement;
+    private WaveMovement waveMovement;
+
+    private bool onCooldown = false;
 
     private int directionFacing = 0; 
     /* 0 = up
@@ -35,11 +42,42 @@ public class Playermovement : MonoBehaviour
 
     public void CastFire(InputAction.CallbackContext context)
     {
-        if (context.performed) 
+        if (context.performed && onCooldown == false) 
         {
             GameObject fire = Instantiate(fireball, transform.position, Quaternion.identity);
             fireballMovement = fire.GetComponent<FireballMovement>();
             fireballMovement.SetDirection(directionFacing);
+            StartCoroutine(Cooldown());
+        }
+    }
+
+    public void CastWater(InputAction.CallbackContext context) 
+    {
+        if (context.performed && onCooldown == false)
+        {
+            GameObject water = Instantiate(wave, transform.position, Quaternion.identity);
+            waveMovement = water.GetComponent<WaveMovement>();
+            waveMovement.SetDirection(directionFacing);
+            StartCoroutine(Cooldown());
+        }
+    }
+
+    public void CastLightning(InputAction.CallbackContext context) 
+    {
+        if (context.performed && onCooldown == false)
+        {
+            //Code for lightning goes here
+
+            StartCoroutine(Cooldown());
+        }
+    }
+
+    public void CastWind(InputAction.CallbackContext context) 
+    {
+        if (context.performed && onCooldown == false)
+        {
+            Instantiate(tornado, transform);
+            StartCoroutine(Cooldown());
         }
     }
 
@@ -48,7 +86,6 @@ public class Playermovement : MonoBehaviour
 
         var direction = new Vector3(movementInput.x * playerSpeed, movementInput.y * playerSpeed, 0).normalized;
         rb.linearVelocity = direction * playerSpeed;
-        //Flip();
 
         if (direction.y > 0)
         {
@@ -72,14 +109,11 @@ public class Playermovement : MonoBehaviour
         }
     }
 
-    /*private void Flip()
+    IEnumerator Cooldown() 
     {
-        if ((isFacingLeft == true && movementInput.x > 0f) || (isFacingLeft == false && movementInput.x < 0f))
-        {
-            isFacingLeft = !isFacingLeft;
-            Vector3 localScale = transform.localScale;
-            localScale.x *= -1f;
-            transform.localScale = localScale;
-        }
-    }*/
+        onCooldown = true;
+        yield return new WaitForSeconds(cooldownTime);
+        onCooldown = false;
+        yield return null;
+    }
 }
