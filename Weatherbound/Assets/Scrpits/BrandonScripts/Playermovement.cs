@@ -10,19 +10,28 @@ public class Playermovement : MonoBehaviour
     public Vector2 movementInputToPass => movementInput;
 
     private Vector3 playerVelocity;
+    public int maxMp = 100;
     [SerializeField] private float playerSpeed = 2.0f;
     public float cooldownTime = .75f;
+    public float manaRegenRate = .4f;
     Rigidbody2D rb;
 
     public GameObject fireball;
+    public int fireManaCost = 5;
     public GameObject wave;
+    public int waveManaCost = 8;
     //public GameObject lightning;
+    //public int lightningManaCost = 15;
     public GameObject tornado;
+    public int tornadoManaCost = 11;
 
     private FireballMovement fireballMovement;
     private WaveMovement waveMovement;
 
+    private UiManager uiManager;
+
     private bool onCooldown = false;
+    private bool recovering = false; //prevents the regen coroutine from running multiple times at once
 
     private int directionFacing = 0; 
     /* 0 = up
@@ -33,6 +42,7 @@ public class Playermovement : MonoBehaviour
     private void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        StartCoroutine(GetUIMana());
     }
 
     public void OnMove(InputAction.CallbackContext context)
@@ -42,23 +52,35 @@ public class Playermovement : MonoBehaviour
 
     public void CastFire(InputAction.CallbackContext context)
     {
-        if (context.performed && onCooldown == false) 
+        if (context.performed && onCooldown == false && StatManager.curMana >= fireManaCost) 
         {
             GameObject fire = Instantiate(fireball, transform.position, Quaternion.identity);
             fireballMovement = fire.GetComponent<FireballMovement>();
             fireballMovement.SetDirection(directionFacing);
             StartCoroutine(Cooldown());
+
+            ChangeMana(fireManaCost * -1);
+            if (recovering == false) 
+            {
+                StartCoroutine(PassiveManaRegen());
+            }
         }
     }
 
     public void CastWater(InputAction.CallbackContext context) 
     {
-        if (context.performed && onCooldown == false)
+        if (context.performed && onCooldown == false && StatManager.curMana >= waveManaCost)
         {
             GameObject water = Instantiate(wave, transform.position, Quaternion.identity);
             waveMovement = water.GetComponent<WaveMovement>();
             waveMovement.SetDirection(directionFacing);
             StartCoroutine(Cooldown());
+
+            ChangeMana(waveManaCost * -1);
+            if (recovering == false)
+            {
+                StartCoroutine(PassiveManaRegen());
+            }
         }
     }
 
@@ -74,10 +96,16 @@ public class Playermovement : MonoBehaviour
 
     public void CastWind(InputAction.CallbackContext context) 
     {
-        if (context.performed && onCooldown == false)
+        if (context.performed && onCooldown == false && StatManager.curMana >= tornadoManaCost)
         {
             Instantiate(tornado, transform);
             StartCoroutine(Cooldown());
+
+            ChangeMana(tornadoManaCost * -1);
+            if (recovering == false)
+            {
+                StartCoroutine(PassiveManaRegen());
+            }
         }
     }
 
@@ -109,11 +137,55 @@ public class Playermovement : MonoBehaviour
         }
     }
 
+    IEnumerator PassiveManaRegen() 
+    {
+        recovering = true;
+        while (StatManager.curMana < maxMp) 
+        {
+            ChangeMana(1);
+            yield return new WaitForSeconds(manaRegenRate);
+        }
+
+        recovering = false;
+        yield return null;
+    }
+
     IEnumerator Cooldown() 
     {
         onCooldown = true;
         yield return new WaitForSeconds(cooldownTime);
         onCooldown = false;
+        yield return null;
+    }
+
+    public void ChangeMana(int amount) 
+    {
+        StatManager.curMana += amount;
+        PreventOvermana();
+    }
+
+    private void PreventOvermana() 
+    {
+        if (StatManager.curMana > maxMp)
+        {
+            StatManager.curMana = maxMp;
+        }
+
+        //if (uiManager != null)
+        //{
+        uiManager.manaBar.fillAmount = (float)StatManager.curMana / (float)maxMp;
+        //}
+    }
+
+    IEnumerator GetUIMana() 
+    {
+        while (uiManager == null)
+        {
+            uiManager = GameObject.FindWithTag("UIcanvas").GetComponent<UiManager>();
+            yield return null;
+        }
+
+        PreventOvermana();
         yield return null;
     }
 }
