@@ -53,18 +53,22 @@ public class Playermovement : MonoBehaviour
         if (direction.y > 0)
         {
             directionFacing = 0;
+            transform.rotation = Quaternion.Euler(0, 0, 0);
         }
         else if (direction.y < 0)
         {
             directionFacing = 2;
+            transform.rotation = Quaternion.Euler(0, 0, 180);
         }
         else if (direction.x < 0) 
         {
             directionFacing = 1;
+            transform.rotation = Quaternion.Euler(0, 0, 90);
         }
         else if (direction.x > 0) 
         {
-            directionFacing = 3; 
+            directionFacing = 3;
+            transform.rotation = Quaternion.Euler(0, 0, 270);
         }
     }
 
