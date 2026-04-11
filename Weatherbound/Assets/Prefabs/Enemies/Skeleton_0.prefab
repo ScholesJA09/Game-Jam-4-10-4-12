@@ -187,6 +187,7 @@ MonoBehaviour:
   axisSwitchThreshold: 0.5
   useIdleDirectionChanges: 1
   idleDirectionChangeInterval: 1.5
+  isFrozen: 0
 --- !u!114 &8432014359066731139
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -199,7 +200,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1d5cd3c01134ac41aa0c0767cc87553, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 10
+  maxHealth: 20
   currentHealth: 0
   immortal: 0
   dead: 0
