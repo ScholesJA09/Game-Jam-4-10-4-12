@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 8415119751285158306}
   - component: {fileID: 3009038651700053615}
   - component: {fileID: 4498668701826611607}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ProtagWizard
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -83,7 +83,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_Sprite: {fileID: 7302496736245698228, guid: dff1791bffb82db4ab62bc3ef1d3d300, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -108,7 +108,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Playermovement
   playerSpeed: 6
+  cooldownTime: 0.9
   fireball: {fileID: 3157563250322167230, guid: 650aaa641865dec42ba246e9dae56f0f, type: 3}
+  wave: {fileID: 5828508779177790519, guid: 8eeecf6d436dae14ba807898569b4129, type: 3}
+  tornado: {fileID: 8743204762729151671, guid: 4411d34f163f56a45a08e0bc4af43b75, type: 3}
 --- !u!114 &8415119751285158306
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -167,7 +170,19 @@ MonoBehaviour:
     m_ActionId: 017f0665-a9d0-4471-85c0-8073c9f211e4
     m_ActionName: 'Player/CastFire[/Keyboard/1]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1019868635072765639}
+        m_TargetAssemblyTypeName: Playermovement, Assembly-CSharp
+        m_MethodName: CastWater
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 954118d3-d725-48c3-ae65-39c8d3d44866
     m_ActionName: 'Player/CastWater[/Keyboard/2]'
   - m_PersistentCalls:
@@ -175,7 +190,19 @@ MonoBehaviour:
     m_ActionId: b4b1abe5-3d9f-4923-9cf2-e6640299ace3
     m_ActionName: 'Player/CastLightning[/Keyboard/3]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1019868635072765639}
+        m_TargetAssemblyTypeName: Playermovement, Assembly-CSharp
+        m_MethodName: CastWind
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 601fed91-463e-43da-8fad-b2a3b9cee585
     m_ActionName: 'Player/CastWind[/Keyboard/4]'
   m_NeverAutoSwitchControlSchemes: 0
