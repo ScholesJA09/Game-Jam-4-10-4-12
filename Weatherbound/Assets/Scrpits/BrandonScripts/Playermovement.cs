@@ -13,6 +13,16 @@ public class Playermovement : MonoBehaviour
     Rigidbody2D rb;
     //public bool isFacingLeft = true;
 
+    public GameObject fireball;
+
+    private FireballMovement fireballMovement;
+
+    private int directionFacing = 0; 
+    /* 0 = up
+     * 1 = left
+     * 2 = down
+     * 3 = right */
+
     private void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -23,13 +33,39 @@ public class Playermovement : MonoBehaviour
         movementInput = context.ReadValue<Vector2>();
     }
 
+    public void CastFire(InputAction.CallbackContext context)
+    {
+        if (context.performed) 
+        {
+            GameObject fire = Instantiate(fireball, transform.position, Quaternion.identity);
+            fireballMovement = fire.GetComponent<FireballMovement>();
+            fireballMovement.SetDirection(directionFacing);
+        }
+    }
+
     void FixedUpdate()
     {
 
         var direction = new Vector3(movementInput.x * playerSpeed, movementInput.y * playerSpeed, 0).normalized;
-        //Vector3 move = new Vector3(movementInput.x * playerSpeed, movementInput.y * playerSpeed, 0);
         rb.linearVelocity = direction * playerSpeed;
         //Flip();
+
+        if (direction.y > 0)
+        {
+            directionFacing = 0;
+        }
+        else if (direction.y < 0)
+        {
+            directionFacing = 2;
+        }
+        else if (direction.x < 0) 
+        {
+            directionFacing = 1;
+        }
+        else if (direction.x > 0) 
+        {
+            directionFacing = 3; 
+        }
     }
 
     /*private void Flip()
