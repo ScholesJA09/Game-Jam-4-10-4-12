@@ -20,8 +20,8 @@ public class Playermovement : MonoBehaviour
     public int fireManaCost = 5;
     public GameObject wave;
     public int waveManaCost = 8;
-    //public GameObject lightning;
-    //public int lightningManaCost = 15;
+    public GameObject[] lightning;
+    public int lightningManaCost = 17;
     public GameObject tornado;
     public int tornadoManaCost = 11;
 
@@ -86,11 +86,19 @@ public class Playermovement : MonoBehaviour
 
     public void CastLightning(InputAction.CallbackContext context) 
     {
-        if (context.performed && onCooldown == false)
+        if (context.performed && onCooldown == false && StatManager.curMana >= lightningManaCost)
         {
-            //Code for lightning goes here
-
+            for (int i = 0; i < lightning.Length; i++) 
+            {
+                Instantiate(lightning[i], transform.position, Quaternion.identity);
+            }
             StartCoroutine(Cooldown());
+
+            ChangeMana(lightningManaCost * -1);
+            if (recovering == false)
+            {
+                StartCoroutine(PassiveManaRegen());
+            }
         }
     }
 

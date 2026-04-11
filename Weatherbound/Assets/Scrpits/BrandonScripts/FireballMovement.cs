@@ -36,7 +36,7 @@ public class FireballMovement : MonoBehaviour
         {
             Destroy(gameObject);
         }
-        else if (collision.gameObject.CompareTag("Enemy")) //not needed if taking damage is done in a script on the enemy 
+        else if (collision.gameObject.CompareTag("Enemy"))
         {
             //make the enemy take damage
             Destroy(gameObject);
