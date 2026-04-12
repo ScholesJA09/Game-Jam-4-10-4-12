@@ -206,4 +206,12 @@ public class Playermovement : MonoBehaviour
         }
         yield return null;
     }
+
+    public void StartRegen() 
+    {
+        if (recovering == false) 
+        {
+            StartCoroutine(PassiveManaRegen());
+        }
+    }
 }
