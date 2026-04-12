@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/Scenes/JacobScenes/Controls Screen.unity
     guid: 066b467bd4882da4d874d1aeccb424a6
   - enabled: 1
+    path: Assets/Scenes/JacobScenes/Info Screen.unity
+    guid: a2ebbb98103f01b44a044351adfe5668
+  - enabled: 1
     path: Assets/Scenes/JacobScenes/Scene 1.unity
     guid: 745e0242d7225374690abf469bbb47e9
   - enabled: 1
