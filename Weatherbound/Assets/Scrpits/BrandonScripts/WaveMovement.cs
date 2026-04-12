@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
 
 public class WaveMovement : MonoBehaviour
 {
@@ -7,6 +9,9 @@ public class WaveMovement : MonoBehaviour
 
     private int direction = 0;
     private float time = 0;
+
+    private EnemyChase enemyChase;
+    private EnemyHealth health;
 
     void Update()
     {
@@ -40,6 +45,30 @@ public class WaveMovement : MonoBehaviour
         if (collision.gameObject.CompareTag("Wall"))
         {
             Destroy(gameObject);
+        }
+        else if (collision.gameObject.CompareTag("Enemy")) 
+        {
+            if (SceneManager.GetActiveScene().name == "Scene 2") 
+            {
+                Destroy(gameObject);
+            }
+            else if (SceneManager.GetActiveScene().name == "Scene 3") 
+            {
+                health = collision.gameObject.GetComponent<EnemyHealth>();
+                if (health != null) 
+                {
+                    health.TakeDamage(StatManager.level * 2);
+                }
+            }
+            else if (SceneManager.GetActiveScene().name == "Scene 4")
+            {
+                enemyChase = collision.gameObject.GetComponent<EnemyChase>();
+                if (enemyChase != null)
+                {
+                    enemyChase.Freeze((float)StatManager.level * 1.5f);
+                }
+                Destroy(gameObject);
+            }
         }
     }
 }

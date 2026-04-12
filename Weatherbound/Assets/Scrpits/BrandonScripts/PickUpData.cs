@@ -5,9 +5,11 @@ public class PickUpData : MonoBehaviour
 {
     public int pickUpType;
     /*
-     * 1. experience
-     * 2. health restoring item
-     * 3. mana restoring item */
+     * 0. experience
+     * 1. health restoring item
+     * 2. mana restoring item 
+     * 3. key
+     */
 
     private int value;
 

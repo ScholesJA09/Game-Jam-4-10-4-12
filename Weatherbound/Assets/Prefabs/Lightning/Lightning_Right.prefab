@@ -106,7 +106,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LightningMovement
   direction: 3
   speed: 15
-  baseDamage: 3
+  baseDamage: 4
 --- !u!61 &8946793460058874614
 BoxCollider2D:
   m_ObjectHideFlags: 0

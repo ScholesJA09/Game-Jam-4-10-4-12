@@ -8,6 +8,7 @@ TagManager:
   - Wall
   - UIcanvas
   - PickUp
+  - SceneChanger
   layers:
   - Default
   - TransparentFX

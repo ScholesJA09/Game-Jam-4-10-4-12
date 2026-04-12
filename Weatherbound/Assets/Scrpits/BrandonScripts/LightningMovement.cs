@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class LightningMovement : MonoBehaviour
 {
@@ -24,6 +25,15 @@ public class LightningMovement : MonoBehaviour
         }
 
         baseDamage += (StatManager.level + (StatManager.level / 4));
+
+        if (SceneManager.GetActiveScene().name == "Scene 2") 
+        {
+            baseDamage /= 2;
+        }
+        else if (SceneManager.GetActiveScene().name == "Scene 3")
+        {
+            baseDamage *= 2;
+        }
     }
 
     void Update()

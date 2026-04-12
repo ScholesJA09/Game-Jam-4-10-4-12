@@ -6,8 +6,23 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
+    path: Assets/Scenes/JacobScenes/Title Screen.unity
+    guid: 5f0a5726c26c3bf4aac577eef0747d2f
+  - enabled: 1
+    path: Assets/Scenes/JacobScenes/Scene 1.unity
+    guid: 745e0242d7225374690abf469bbb47e9
+  - enabled: 1
+    path: Assets/Scenes/JacobScenes/Scene 2.unity
+    guid: b4d1b9d2460d2ab4aae4b0ffeaea120c
+  - enabled: 1
+    path: Assets/Scenes/JacobScenes/Scene 3.unity
+    guid: 4955a21b3b7e9c7409ef6197dbeb475d
+  - enabled: 1
+    path: Assets/Scenes/JacobScenes/Scene 4.unity
+    guid: e016d63fb5ea5d74d809b589086c1b89
+  - enabled: 1
+    path: Assets/Scenes/JacobScenes/Scene 5.unity
+    guid: e8d3741e8fb48b34bb817c22f6d8d39b
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

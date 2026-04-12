@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Tornado : MonoBehaviour
 {
@@ -13,6 +14,14 @@ public class Tornado : MonoBehaviour
     private void Start()
     {
         baseDamage += (StatManager.level + (StatManager.level / 2));
+        if (SceneManager.GetActiveScene().name == "Scene 2")
+        {
+            baseDamage *= 2;
+        }
+        else if (SceneManager.GetActiveScene().name == "Scene 4")
+        {
+            baseDamage /= 2;
+        }
     }
 
     void Update()
