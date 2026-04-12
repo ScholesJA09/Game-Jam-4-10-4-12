@@ -168,6 +168,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpellHealth
   maxHp: 1
+  hpDrop: {fileID: 6714187263191055891, guid: b4a8566c2cd5d894ba24de8aa882d578, type: 3}
+  healthDropChance: 5
+  manaDrop: {fileID: 788391724002969792, guid: 3cdc7b3736716ef4ebde0f68436de77c, type: 3}
+  manaDropChance: 5
 --- !u!50 &6751362527889323150
 Rigidbody2D:
   serializedVersion: 5

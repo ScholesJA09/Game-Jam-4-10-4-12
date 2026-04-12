@@ -6,6 +6,7 @@ public class BossAttacks : MonoBehaviour
     public float castDelay = 1.0f;
 
     public GameObject homingFire;
+    public GameObject wave;
     public GameObject[] lightning;
     public GameObject tornado;
 
@@ -14,9 +15,13 @@ public class BossAttacks : MonoBehaviour
     private float time = 0;
     private bool isCasting = false;
 
+    private BossMovement movement;
+    private BossWave bossWave;
+
     void Start()
     {
-        StatManager.activeTornado = false;    
+        StatManager.activeTornado = false;
+        movement = GetComponent<BossMovement>();
     }
 
     void Update()
@@ -46,8 +51,11 @@ public class BossAttacks : MonoBehaviour
                 Slow(.5f);
                 break;
             case 1:
-                //water spell
-                //break;
+                GameObject newWave = Instantiate(wave, transform.position, Quaternion.identity);
+                bossWave = newWave.GetComponent<BossWave>();
+                bossWave.SetDirection(movement.GetDirectionFacing());
+                //Slow(.2f);
+                break;
             case 2:
                 StartCoroutine(LightningSpell());
                 break;

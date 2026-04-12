@@ -1060,6 +1060,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a8f371dbdb258d9409111753862bc10a, type: 3}
+--- !u!4 &809062752 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5753180111549204426, guid: a8f371dbdb258d9409111753862bc10a, type: 3}
+  m_PrefabInstance: {fileID: 809062751}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &852121517
 GameObject:
   m_ObjectHideFlags: 0
@@ -2659,6 +2664,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossAttacks
   castDelay: 1
   homingFire: {fileID: 5213023670766838688, guid: 390ca618bcc3f2041b1e7aec0e29a6f0, type: 3}
+  wave: {fileID: 26258873110534873, guid: a44bae9d8363e7b4da26c7a6dc0bb45f, type: 3}
   lightning:
   - {fileID: 1404011227079907057, guid: 0bd38cc0c42e70a468014101d0660f3a, type: 3}
   - {fileID: 1943275214676753879, guid: 75aaab065f9267e4f9d36a245ff68f30, type: 3}
@@ -2692,6 +2698,7 @@ MonoBehaviour:
   - {fileID: 744777749}
   - {fileID: 1291004185}
   - {fileID: 1943492085}
+  player: {fileID: 809062752}
 --- !u!1 &2121819511
 GameObject:
   m_ObjectHideFlags: 0
