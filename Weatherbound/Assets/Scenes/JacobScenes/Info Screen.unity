@@ -344,7 +344,7 @@ MonoBehaviour:
     m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: Defeat the evil Wizard to bring peace and harmony to Earth. Use your environmenl
-    spells to defeat enemies and find the three keys to fight him!
+    spells to defeat enemies and find the three keys to fight him in the tower!
 --- !u!222 &781033022
 CanvasRenderer:
   m_ObjectHideFlags: 0
