@@ -26,7 +26,7 @@ public class BossHealth : MonoBehaviour
 
         if (curHp <= 0) 
         {
-            SceneManager.LoadScene("Title Screen"); //Replace with win screen
+            SceneManager.LoadScene("You Win Screen");
         }
 
         healthBar.fillAmount = (float)curHp / (float)maxHp;
