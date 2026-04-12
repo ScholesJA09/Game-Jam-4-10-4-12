@@ -1,14 +1,19 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerHealth : MonoBehaviour
 {
     public int maxHp = 100;
+    public AudioClip healSound;
+    public AudioClip hurtSound;
 
+    private AudioSource audioSource;
     private UiManager uiManager;
 
     void Start()
     {
+        audioSource = GetComponent<AudioSource>();
         StartCoroutine(GetUIHealth());
     }
 
@@ -16,11 +21,22 @@ public class PlayerHealth : MonoBehaviour
     {
         //use positive nums for healing, negative numbers for taking damage
         StatManager.curHp += changeAmount;
-        if (StatManager.curHp <= 0) 
+
+        if (changeAmount > 0) 
         {
-            //death code
+            audioSource.clip = healSound;
         }
         else 
+        {
+            audioSource.clip = hurtSound;
+        }
+        audioSource.Play();
+
+        if (StatManager.curHp <= 0)
+        {
+            SceneManager.LoadScene("Game Over Screen");
+        }
+        else
         {
             PreventOverheal();
         }

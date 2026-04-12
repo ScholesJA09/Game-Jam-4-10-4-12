@@ -50,8 +50,12 @@ public class EnemyHealth : MonoBehaviour
     public int MaxHealth => maxHealth;
     public bool IsDead => dead;
 
+    public AudioClip hurtSound;
+    private AudioSource audioSource;
+
     private void Awake()
     {
+        audioSource = GetComponent<AudioSource>();
         currentHealth = maxHealth;
         UpdateHealthBar();
     }
@@ -74,6 +78,12 @@ public class EnemyHealth : MonoBehaviour
 
         UpdateHealthBar();
         onDamageTaken?.Invoke();
+
+        if (hurtSound != null)
+        {
+            audioSource.clip = hurtSound;
+            audioSource.Play();
+        }
 
         if (currentHealth <= 0)
         {

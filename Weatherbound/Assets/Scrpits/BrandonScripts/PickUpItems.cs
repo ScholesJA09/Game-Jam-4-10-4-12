@@ -3,6 +3,9 @@ using UnityEngine;
 
 public class PickUpItems : MonoBehaviour
 {
+    public AudioClip levelSound;
+
+    private AudioSource audioSource;
     private PlayerHealth playerHealth;
     private Playermovement playerMovement;
     private UiManager uiManager;
@@ -11,6 +14,7 @@ public class PickUpItems : MonoBehaviour
 
     private void Start()
     {
+        audioSource = GetComponent<AudioSource>();
         playerHealth = GetComponent<PlayerHealth>();
         playerMovement = GetComponent<Playermovement>();
         StartCoroutine(GetUILevel());
@@ -71,6 +75,8 @@ public class PickUpItems : MonoBehaviour
         {
             LevelUp();
         }
+        audioSource.clip = levelSound;
+        audioSource.Play();
     }
 
     private void SetLevelUi() 
