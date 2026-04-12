@@ -35,7 +35,11 @@ public class EnemyProjectile : MonoBehaviour
     {
         Debug.Log("Projectile hit: " + collision.name);
 
-        if (collision.gameObject.CompareTag("Player"))
+        if (collision.gameObject.CompareTag("Wall")) 
+        {
+            Destroy(gameObject);
+        }
+        else if (collision.gameObject.CompareTag("Player"))
         {
             PlayerHealth playerHealth = collision.GetComponentInParent<PlayerHealth>();
 
