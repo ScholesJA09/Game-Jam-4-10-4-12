@@ -32,7 +32,7 @@ public class PickUpItems : MonoBehaviour
                 {
                     case 0:
                         StatManager.exp += val;
-                        if (StatManager.exp > StatManager.expToNext) 
+                        if (StatManager.exp >= StatManager.expToNext) 
                         {
                             LevelUp();
                         }
