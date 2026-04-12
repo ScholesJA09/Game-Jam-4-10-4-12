@@ -229,7 +229,7 @@ MonoBehaviour:
   onDeath:
     m_PersistentCalls:
       m_Calls: []
-  hurtSound: {fileID: 0}
+  hurtSound: {fileID: 8300000, guid: ed1e860b5f4135b488dae5a1d7671d78, type: 3}
 --- !u!114 &8808372834595876799
 MonoBehaviour:
   m_ObjectHideFlags: 0
