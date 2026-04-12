@@ -9,6 +9,9 @@ TagManager:
   - UIcanvas
   - PickUp
   - SceneChanger
+  - Boss
+  - BossSpell
+  - Tornado
   layers:
   - Default
   - TransparentFX

@@ -10,6 +10,8 @@ public class Tornado : MonoBehaviour
     private float time;
 
     private EnemyHealth enemyHealth;
+    private BossHealth bossHealth;
+    private SpellHealth spellHealth;
 
     private void Start()
     {
@@ -41,6 +43,22 @@ public class Tornado : MonoBehaviour
             if (enemyHealth != null)
             {
                 enemyHealth.TakeDamage(baseDamage);
+            }
+        }
+        else if (collision.gameObject.CompareTag("Boss")) 
+        {
+            bossHealth = collision.gameObject.GetComponent<BossHealth>();
+            if (bossHealth != null)
+            {
+                bossHealth.TakeDamage(baseDamage);
+            }
+        }
+        else if (collision.gameObject.CompareTag("BossSpell")) 
+        {
+            spellHealth = collision.gameObject.GetComponent<SpellHealth>();
+            if (spellHealth != null) 
+            {
+                spellHealth.TakeDamage(baseDamage);
             }
         }
     }

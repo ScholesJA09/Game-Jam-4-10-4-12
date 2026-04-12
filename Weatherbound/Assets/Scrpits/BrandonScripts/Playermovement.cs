@@ -200,6 +200,10 @@ public class Playermovement : MonoBehaviour
         }
 
         PreventOvermana();
+        if (StatManager.curMana < maxMp && recovering == false) 
+        {
+            StartCoroutine(PassiveManaRegen());
+        }
         yield return null;
     }
 }
