@@ -122,7 +122,7 @@ MonoBehaviour:
   - {fileID: 497746562500902588, guid: d9eab5e089d9ad644a3adaad37772342, type: 3}
   - {fileID: 4963788564952600973, guid: 732ee43e0d72dbf45b092e0198b9c002, type: 3}
   - {fileID: 803982954181326099, guid: 3292f3beccb3e5d489cf7e1806ad0da3, type: 3}
-  lightningManaCost: 17
+  lightningManaCost: 14
   tornado: {fileID: 8743204762729151671, guid: 4411d34f163f56a45a08e0bc4af43b75, type: 3}
   tornadoManaCost: 11
 --- !u!114 &9035885201062301792

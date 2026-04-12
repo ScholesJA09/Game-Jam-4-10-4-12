@@ -1,9 +1,10 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class FireballMovement : MonoBehaviour
 {
     public int fireSpeed = 3;
-    public int baseDamage = 7;
+    public int baseDamage = 6;
 
     private int direction = 0;
 
@@ -32,6 +33,14 @@ public class FireballMovement : MonoBehaviour
     {
         this.direction = direction;
         baseDamage += (StatManager.level - 1);
+        if (SceneManager.GetActiveScene().name == "Scene 3")
+        {
+            baseDamage /= 2;
+        }
+        else if (SceneManager.GetActiveScene().name == "Scene 4")
+        {
+            baseDamage *= 2;
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

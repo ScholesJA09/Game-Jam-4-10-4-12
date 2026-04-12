@@ -7,6 +7,7 @@ public class PickUpItems : MonoBehaviour
     private Playermovement playerMovement;
     private UiManager uiManager;
     private PickUpData pickUpData;
+    private SceneChanger sceneChanger;
 
     private void Start()
     {
@@ -37,12 +38,23 @@ public class PickUpItems : MonoBehaviour
                         playerHealth.ChangeHP(val);
                         break;
                     case 2:
-                    default:
                         playerMovement.ChangeMana(val);
+                        break;
+                    case 3:
+                        StatManager.keys += 1;
                         break;
                 }
             }
             Destroy(collision.gameObject);
+        }
+        else if (collision.gameObject.CompareTag("SceneChanger")) 
+        {
+            sceneChanger = collision.gameObject.GetComponent<SceneChanger>();
+            if (sceneChanger != null) 
+            {
+                string name = sceneChanger.gateName;
+                sceneChanger.ChangeScene(name);
+            }
         }
     }
 
