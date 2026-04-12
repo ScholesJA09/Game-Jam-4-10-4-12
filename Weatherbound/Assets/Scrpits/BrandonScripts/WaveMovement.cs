@@ -12,6 +12,8 @@ public class WaveMovement : MonoBehaviour
 
     private EnemyChase enemyChase;
     private EnemyHealth health;
+    private BossAttacks bossAttacks;
+    private SpellHealth spellHealth;
 
     void Update()
     {
@@ -68,6 +70,23 @@ public class WaveMovement : MonoBehaviour
                     enemyChase.Freeze((float)StatManager.level * 1.5f);
                 }
                 Destroy(gameObject);
+            }
+        }
+        else if (collision.gameObject.CompareTag("Boss")) 
+        {
+            bossAttacks = collision.gameObject.GetComponent<BossAttacks>();
+            if (bossAttacks != null) 
+            {
+                bossAttacks.Slow(StatManager.level * .25f);
+            }
+            Destroy(gameObject);
+        }
+        else if (collision.gameObject.CompareTag("BossSpell")) 
+        {
+            spellHealth = collision.gameObject.GetComponent<SpellHealth>();
+            if (spellHealth != null) 
+            {
+                spellHealth.TakeDamage(StatManager.level * (StatManager.level + 1));
             }
         }
     }

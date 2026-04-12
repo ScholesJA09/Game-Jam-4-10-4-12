@@ -9,6 +9,8 @@ public class FireballMovement : MonoBehaviour
     private int direction = 0;
 
     private EnemyHealth enemyHealth;
+    private BossHealth bossHealth;
+    private SpellHealth spellHealth;
 
     void Update()
     {
@@ -58,6 +60,29 @@ public class FireballMovement : MonoBehaviour
             }
 
             Destroy(gameObject);
+        }
+        else if (collision.gameObject.CompareTag("Boss")) 
+        {
+            bossHealth = collision.gameObject.GetComponent<BossHealth>();
+            if (bossHealth != null) 
+            {
+                bossHealth.TakeDamage(baseDamage);
+            }
+
+            Destroy(gameObject);
+        }
+        else if (collision.gameObject.CompareTag("BossSpell")) 
+        {
+            spellHealth = collision.gameObject.GetComponent<SpellHealth>();
+            if (spellHealth != null) 
+            {
+                int hp = spellHealth.GetHP();
+                spellHealth.TakeDamage(baseDamage);
+                if (hp >= baseDamage) 
+                {
+                    Destroy(gameObject);
+                }
+            }
         }
     }
 }

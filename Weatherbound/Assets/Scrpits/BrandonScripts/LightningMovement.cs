@@ -8,6 +8,7 @@ public class LightningMovement : MonoBehaviour
     public int baseDamage = 3;
 
     private EnemyHealth enemyHealth;
+    private BossHealth bossHealth;
 
     void Start()
     {
@@ -53,6 +54,16 @@ public class LightningMovement : MonoBehaviour
             if (enemyHealth != null)
             {
                 enemyHealth.TakeDamage(baseDamage);
+            }
+
+            Destroy(gameObject);
+        }
+        else if (collision.gameObject.CompareTag("Boss")) 
+        {
+            bossHealth = collision.gameObject.GetComponent<BossHealth>();
+            if (bossHealth != null)
+            {
+                bossHealth.TakeDamage(baseDamage);
             }
 
             Destroy(gameObject);

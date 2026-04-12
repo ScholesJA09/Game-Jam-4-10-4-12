@@ -8,4 +8,6 @@ public class StatManager : MonoBehaviour
     public static int exp = 0;
     public static int expToNext = 6;
     public static int keys = 0;
+
+    public static bool activeTornado = false;
 }
